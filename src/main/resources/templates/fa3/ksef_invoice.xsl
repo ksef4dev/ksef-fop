@@ -801,7 +801,14 @@
                                     </xsl:if>
                                     <xsl:if test="crd:Fa/crd:P_6">
                                         <fo:block font-size="8pt" text-align="left">
-                                            <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'deliveryDate', $labels)"/>:
+                                            <fo:inline font-weight="bold"><xsl:choose>
+                                                    <xsl:when test="crd:Fa/crd:RodzajFaktury = 'ZAL' or crd:Fa/crd:RodzajFaktury = 'KOR_ZAL'">
+                                                        <xsl:value-of select="key('kLabels', 'paymentReceivedDate', $labels)"/>
+                                                    </xsl:when>
+                                                    <xsl:otherwise>
+                                                        <xsl:value-of select="key('kLabels', 'deliveryDate', $labels)"/>
+                                                    </xsl:otherwise>
+                                                </xsl:choose>:
                                             </fo:inline>
                                             <xsl:value-of select="crd:Fa/crd:P_6"/>
                                         </fo:block>
