@@ -787,7 +787,7 @@
                     <fo:block font-size="12pt" text-align="left" space-after="3mm">
                         <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'details', $labels)"/></fo:inline>
                     </fo:block>
-                    <fo:table space-after="5mm" table-layout="fixed" width="100%">
+                    <fo:table table-layout="fixed" width="100%">
                         <fo:table-column column-width="50%" />
                         <fo:table-column column-width="50%" />
                         <fo:table-body>
