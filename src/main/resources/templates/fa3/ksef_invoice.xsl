@@ -116,6 +116,8 @@
     <xsl:param name="verificationLink1"/>
     <xsl:param name="verificationLinkTitle1"/>
 
+    <xsl:variable name="partySectionPaddingTop" select="if ($nrKsef) then '8px' else '16px'"/>
+
     <!-- Attribute used for table border -->
     <xsl:attribute-set name="tableBorder">
         <xsl:attribute name="border">solid 0.2mm black</xsl:attribute>
@@ -244,7 +246,7 @@
                     </fo:block>
                     <!-- Numer KSeF-->
                     <xsl:if test="$nrKsef">
-                        <fo:block font-size="9pt" text-align="right" space-after="5mm">
+                        <fo:block font-size="9pt" text-align="right" space-after="4mm">
                             <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'ksef.number', $labels)"/>: </fo:inline>
                             <fo:inline>
                                 <xsl:value-of select="$nrKsef"/>
@@ -781,10 +783,10 @@
                     </xsl:if>
 
                     <!-- Linia oddzielająca -->
-                   <fo:block border-bottom="solid 1px grey" space-after="4mm" space-before="4mm"/>
+                    <fo:block border-bottom="solid 1px grey" space-after="3mm" space-before="3mm"/>
 
                     <!-- Szczegóły -->
-                    <fo:block font-size="12pt" text-align="left" space-after="3mm">
+                    <fo:block font-size="12pt" text-align="left" space-after="2mm">
                         <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'details', $labels)"/></fo:inline>
                     </fo:block>
                     <fo:table table-layout="fixed" width="100%">
@@ -898,7 +900,7 @@
                         </fo:table-body>
                     </fo:table>
                     <xsl:if test="crd:Fa/crd:P_1">
-                        <fo:block font-size="7pt" text-align="left" space-before="2mm">
+                        <fo:block font-size="7pt" text-align="left" space-before="1mm">
                             <xsl:value-of select="key('kLabels', 'issueDate.footnote', $labels)"/>
                         </fo:block>
                     </xsl:if>
@@ -946,7 +948,7 @@
 
                     <xsl:if test="crd:Fa/crd:FaWiersz or crd:Fa/crd:Zamowienie or crd:Fa/crd:OkresFaKorygowanej">
                         <!-- Linia oddzielająca -->
-                        <fo:block border-bottom="solid 1px grey" space-after="4mm" space-before="4mm"/>
+                        <fo:block border-bottom="solid 1px grey" space-after="3mm" space-before="3mm"/>
 
                         <!-- Label informujący o cenach netto/brutto -->
                         <xsl:if test="crd:Fa/crd:KodWaluty and (crd:Fa/crd:FaWiersz or crd:Fa/crd:Zamowienie/crd:ZamowienieWiersz)">
@@ -1839,7 +1841,7 @@
                         crd:Fa/crd:Platnosc/crd:TerminPlatnosci/crd:Termin or
                         crd:Fa/crd:Platnosc/crd:TerminPlatnosci/crd:TerminOpis or
                         crd:Fa/crd:Platnosc/crd:ZaplataCzesciowa)">
-                       <fo:block border-bottom="solid 1px grey" space-after="4mm" space-before="4mm"/>
+                        <fo:block border-bottom="solid 1px grey" space-after="3mm" space-before="3mm"/>
 
                         <fo:block font-size="12pt" text-align="left" space-after="2mm">
                             <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'payment', $labels)"/></fo:inline>
@@ -2313,9 +2315,8 @@
                     </xsl:if>
 
                     <xsl:if test="$issuerUser">
-                       <fo:block border-bottom="solid 1px grey" space-after="4mm" space-before="4mm"/>
-
-                        <fo:block font-size="10pt" text-align="left">
+                        <fo:block font-size="10pt" text-align="left" border-top="solid 1px grey"
+                                  space-before="4mm" padding-top="4mm">
                             <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'issuingPerson', $labels)"/>: </fo:inline>
                             <xsl:value-of select="$issuerUser"/>
                         </fo:block>
@@ -2512,7 +2513,7 @@
                 <xsl:apply-templates select="crd:AdresKoresp" mode="table-row"/>
                 <xsl:if test="crd:DaneKontaktowe/crd:Email|crd:DaneKontaktowe/crd:Telefon">
                     <fo:table-row>
-                        <fo:table-cell padding-top="16px">
+                        <fo:table-cell padding-top="{$partySectionPaddingTop}">
                             <fo:block text-align="left" padding-bottom="3px">
                                 <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'contact.data', $labels)"/></fo:inline>
                             </fo:block>
@@ -2603,7 +2604,7 @@
                 <xsl:apply-templates select="crd:AdresKoresp" mode="table-row"/>
                 <xsl:if test="crd:DaneKontaktowe/crd:Email|crd:DaneKontaktowe/crd:Telefon|crd:NrKlienta|crd:IDNabywcy">
                     <fo:table-row>
-                        <fo:table-cell padding-top="16px">
+                        <fo:table-cell padding-top="{$partySectionPaddingTop}">
                             <fo:block text-align="left" padding-bottom="3px">
                                 <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'contact.data', $labels)"/></fo:inline>
                             </fo:block>
@@ -2784,7 +2785,7 @@
         <xsl:apply-templates select="crd:Adres" mode="blocks"/>
         <xsl:apply-templates select="crd:AdresKoresp" mode="blocks"/>
         <xsl:if test="crd:DaneKontaktowe/crd:Email|crd:DaneKontaktowe/crd:Telefon">
-            <fo:block text-align="left" padding-bottom="3px" padding-top="16px">
+            <fo:block text-align="left" padding-bottom="3px" padding-top="{$partySectionPaddingTop}">
                 <fo:inline font-weight="bold"><xsl:value-of select="key('kLabels', 'contact.data', $labels)"/>
                 </fo:inline>
             </fo:block>
@@ -3003,7 +3004,7 @@
             <xsl:apply-templates select="crd:Adres" mode="blocks"/>
             <xsl:apply-templates select="crd:AdresKoresp" mode="blocks"/>
             <xsl:if test="crd:DaneKontaktowe/crd:Email|crd:DaneKontaktowe/crd:Telefon">
-                <fo:block text-align="left" padding-bottom="3px" padding-top="16px">
+                <fo:block text-align="left" padding-bottom="3px" padding-top="{$partySectionPaddingTop}">
                     <fo:inline font-weight="bold">
                         <xsl:value-of select="key('kLabels', 'contact.data', $labels)"/>
                     </fo:inline>
@@ -3744,7 +3745,7 @@
         <xsl:param name="label"/>
 
         <fo:table-row>
-            <fo:table-cell padding-top="16px">
+            <fo:table-cell padding-top="{$partySectionPaddingTop}">
                 <fo:block text-align="left" padding-bottom="3px">
                     <fo:inline font-weight="bold"><xsl:value-of select="$label"/></fo:inline>
                 </fo:block>
@@ -3760,7 +3761,7 @@
 
     <xsl:template name="renderAddressAsBlocks">
         <xsl:param name="label"/>
-        <xsl:param name="labelPaddingTop" select="'16px'"/>
+        <xsl:param name="labelPaddingTop" select="$partySectionPaddingTop"/>
 
         <fo:block text-align="left" padding-bottom="3px" padding-top="{$labelPaddingTop}">
             <fo:inline font-weight="bold"><xsl:value-of select="$label"/></fo:inline>
